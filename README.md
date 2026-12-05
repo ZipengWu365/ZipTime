@@ -2,7 +2,7 @@
 
 **Zip-5M-v0.1** is a compact **5.2M-parameter** zero-shot probabilistic time series foundation model trained with **100% pure-synthetic pretraining (0 real-world time series, zero data leakage by construction)** at the **University of Birmingham**.
 
-> **Release Status**: Preview evaluation results (`v0.1`). Technical report and open-weights release coming soon.
+> **Release Status (`v0.1`)**: Currently served via a hosted preview inference API for zero-leakage benchmark verification (`closed-api` during preview; free academic/benchmark evaluation API keys available on request at `zxw365@student.bham.ac.uk`). **Open weights (`CC-BY-NC-4.0`) will be released once the preprint is online.**
 
 ## Multi-Benchmark Summary (`Zip-5M-v0.1`, 5.2M Parameters, 0 Real Training Data)
 
@@ -67,5 +67,5 @@ Across the first two settled covariate-enabled daily evaluation windows on live 
 | ![Energy-Arena Austria Solar Generation Quantile Forecast Rank 1](assets/energy_arena/at_solar_quantile_rank1.png) | ![Energy-Arena Austria Solar Generation Ensemble Forecast Rank 1](assets/energy_arena/at_solar_ensemble_rank1.png) |
 
 ## Affiliation & License
-- **Affiliation**: Zipeng Wu, University of Birmingham, UK
-- **License**: Non-commercial research preview (`CC-BY-NC-4.0` planned for upcoming open-weights release).
+- **Affiliation**: Zipeng Wu, University of Birmingham, UK (`zxw365@student.bham.ac.uk`)
+- **Access & License**: Hosted non-commercial research preview API during benchmark verification; open-weights release (`CC-BY-NC-4.0`) planned upon preprint publication.
