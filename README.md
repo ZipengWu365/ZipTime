@@ -54,54 +54,45 @@ Both models run live daily across all **16 active TS-Arena tracks** using the sa
 
 > *Transparency & Settlement Note (`2026-12-07 13:15 UTC`)*: Evaluation is **ongoing (`provisional · 1 of 4 weeks`)**. Neither model appears in the homepage `Overall Ranking` table yet (`9 / 16` challenge definitions have early settled rounds so far; `43` participated challenges / `43,200` forecasts). Model-page provisional aggregates currently stand at Point `61.0` / Prob `76.7` (`#6798`, `15m/1d` combo `65.2 / 81.5`) and Point `51.9` / Prob `66.5` (`#6797`), with early weak spots on `FINGRID 24h` (`14.9 / 35.5`), early pre-update `SMARD DA Price 72h` (`26.1 / 37.3`), and `Gridstatus Price 24h` (`35.0 / 45.2`). Full overall-ranking tables and head-to-head comparisons will be published once all 16 tracks settle and cross the homepage `Overall Ranking` threshold (`~11–12 Dec 2026`), and finalized after the 4-week formal ranking period completes.
 
-### Live Energy-Arena Full-Platform Snapshot (`2026-12-05 23:45 UTC`, `Last day`, Unimputed)
+### Live Energy-Arena Full-Platform Multi-Day Snapshot (`2026-12-07 17:25 UTC`, `7-day` Rolling, Unimputed)
 
-Across all **`96` settled and listed tracks** on live Energy-Arena (`rolling_window_targets = 1`, `Missing periods imputed with NaiveBenchmark` unchecked, `participant = ZipengWu`), **`Zip-5M-v0.1`** (zero real-data pretraining, public weather & TSO exogenous forecasts only) achieves **`27 × #1` first-place finishes (`28.1%`)**, **`75 / 96` Top-3 (`78.1%`)**, **`73 / 96` Top-Half (`76.0%`)**, and beats `NaiveBenchmark` on **`92 / 96` tracks (`95.8%`)**:
+Across all **`159` settled and listed tracks** on live Energy-Arena (100% of active tracks with recent settlements out of `183` open tracks; `rolling_window_targets = 7`, `Missing periods imputed with NaiveBenchmark` unchecked, `participant = ZipengWu`), **`Zip-5M-v0.1`** (5.2M parameters, zero real-data pretraining, public weather & TSO exogenous forecasts only) achieves **`49 × #1` first-place finishes (`30.8%`)**, **`120 / 159` Top-3 (`75.5%`)**, **`136 / 159` Top-Half (`85.5%`)**, **`13` Full Triple Crowns (`Point + Quantile + Ensemble #1`)**, and beats `NaiveBenchmark` on **`152 / 159` tracks (`95.6%`)** — including **`78 / 78` (`100.0%`)** across all Wind and Total Load tracks, with balanced probabilistic calibration (mean `Cov50 = 59.4%` vs `50%` target, mean `Cov95 = 93.4%` vs `95%` target across all `53` quantile tracks):
 
-#### Full-Distribution Summary by Category (`96 / 96` Listed Tracks)
+#### Full-Distribution Summary by Category (`159 / 159` Listed Tracks, `7-day` Rolling)
 
-| Category | Listed Tracks | `#1` | `#2` | `#3` | Top-3 | Top-Half | Beats `Naive` | Highlights & Honest Weak Spots |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| **Day-Ahead Prices** | 48 | **18** | 13 | 7 | **38 / 48** (`79.2%`) | 43 / 48 | **47 / 48** (`97.9%`) | **3 Triple Crowns (`P+Q+E #1`)**: HU, SI, ES; CH & NO2 `Q+E #1`; FR/NL/CZ/DK1/DK2 `E #1`. Weakest: DE-LU (`#18/31 P`, `#15/25 Q`, `#6/13 E`, all > Naive); NO2 `P` (`#8/8`, behind Naive). |
-| **Solar Generation** | 15 | **6** | 4 | 2 | **12 / 15** (`80.0%`) | 10 / 15 | **14 / 15** (`93.3%`) | AT (`P+Q #1`, `E #2`), CZ (`Q+E #1`, `P #3/4` behind Naive), ES (`Q+E #1`, `P #2/3` within `2.5%` of `#1`). Weakest: DE-LU (`#9/10 P`, `#6/9 Q`, `#5/8 E`, pre-upgrade `4 Dec` window, all > Naive). |
-| **Wind Onshore** | 12 | **3** | 6 | 3 | **12 / 12** (`100%`) | 9 / 12 | **12 / 12** (`100%`) | **NL Triple Crown (`#1/4 P+Q+E`, `-47%` to `-54%` vs `#2`)**; ES (`#2/3 P+Q+E`); CZ (`#2/4 P+Q+E`); PL (`#3/4 P+Q+E`). |
-| **Wind Offshore** | 9 | 0 | 3 | 3 | **6 / 9** (`66.7%`) | 3 / 9 | **9 / 9** (`100%`) | PL (`#2/4 P+Q+E`, `P` within `3.9%` of `#1`); NL (`#3/4`); DE-LU (`#4–5/6–7`). |
-| **Total Load** | 12 | 0 | 5 | 2 | **7 / 12** (`58.3%`) | 8 / 12 | **10 / 12** (`83.3%`) | **DE-LU `#2/21` Point (`+8.2%` vs `#1`), `#2/11` Q, `#2/8` E**; AT (`#2/7 Q+E`, `#4/9 P`). Weakest: CZ & HU `P` (`#5/5`, behind Naive on `5 Dec` pre-TSO window). |
-| **Total** | **96** | **27** (`28.1%`) | **31** (`32.3%`) | **17** (`17.7%`) | **75 / 96** (`78.1%`) | **73 / 96** (`76.0%`) | **92 / 96** (`95.8%`) | **4 Full Triple Crowns** (`HU/SI/ES Prices` + `NL Wind Onshore`); **4 / 96** tracks currently behind `NaiveBenchmark`. |
+| Category | Listed Tracks | `#1` | `#2` | `#3` | Top-3 | Top-Half | Beats `Naive` | Median Ratio vs `#1` | Highlights & Honest Weak Spots |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| **Day-Ahead Prices** | 51 | **12** | 3 | 10 | 25 / 51 (`49.0%`) | 39 / 51 | **50 / 51** (`98.0%`) | `1.44x` | **2 Triple Crowns**: GB (`-13%` to `-24%` vs `#2`), ES (`-4.5%` to `-25%`); NO2, SE4 & CH `Q+E #1`. Weakest: DE-LU (`#37/40 P` `9.90x`, `#29/33 Q` `11.87x` behind Naive `81.93 vs 81.29`, `#10/14 E` `3.81x`) during extreme winter price spikes. |
+| **Solar Generation** | 30 | **15** | 6 | 4 | **25 / 30** (`83.3%`) | 21 / 30 | 24 / 30 (`80.0%`) | `1.14x` | **5 Triple Crowns**: CZ (`-62%` to `-67%` vs `#2`), GB (`-66%` to `-67%`), HU (`-25%` to `-48%`), NL (`-53%` to `-57%`), PL (`-2%` to `-17%`). Weakest (behind Naive): DE-LU (`#10/10 P`, `#9/9 Q`, `4.01x–4.02x`), FR (`#4/4 Q+E`, `1.80x–1.88x`), ES (`#2–3/3 P+Q`, `1.19x–1.25x`). |
+| **Wind Onshore** | 36 | **13** | 19 | 2 | **34 / 36** (`94.4%`) | **35 / 36** | **36 / 36** (`100%`) | `1.09x` | **3 Triple Crowns**: NL (`-70%` to `-71%` vs `#2`), CZ (`-1%` to `-19%`), SI (`-16%` to `-35%`); BE & GB `Q+E #1`. Weakest: ES (`#2/3 P+Q+E`, `2.57x–2.78x` vs `#1`, all > Naive). |
+| **Wind Offshore** | 15 | **6** | 8 | 1 | **15 / 15** (`100%`) | **15 / 15** | **15 / 15** (`100%`) | **`1.05x`** | **2 Triple Crowns**: GB (`-27%` to `-35%` vs `#2`), NL (`-26%` to `-35%`); `100%` Top-3 & Top-Half across all 5 offshore bidding zones. |
+| **Total Load** | 27 | **3** | 8 | 10 | **21 / 27** (`77.8%`) | **26 / 27** | **27 / 27** (`100%`) | `1.34x` | **1 Triple Crown**: ES (`-31%` to `-37%` vs `#2`); `100%` beat `NaiveBenchmark` across all 9 active European load markets. |
+| **Total (`7-day`)** | **159** | **49** (`30.8%`) | **44** (`27.7%`) | **27** (`17.0%`) | **120 / 159** (`75.5%`) | **136 / 159** (`85.5%`) | **152 / 159** (`95.6%`) | — | **13 Full Triple Crowns** (39 tracks) + **10** `Q+E #1` finishes; **7 / 159** tracks currently behind `NaiveBenchmark` (`DE-LU Price Q`, `DE-LU/FR/ES Solar`). |
 
-#### All `27` Live Rank `#1` Finishes (`Last day`, Unimputed)
+#### All `13` Full Triple Crowns (`39` Tracks, `Point + Quantile + Ensemble` All `#1`, `7-day` Rolling)
 
-| Challenge | Target Date (CET) | Format | Live Rank | `Zip-5M-v0.1` (`ZipengWu`) | Runner-up (`#2`) | `NaiveBenchmark` |
-| :--- | :---: | :--- | :---: | :--- | :--- | :--- |
-| **Day-Ahead Prices \| Hungary** *(Triple Crown)* | `2026-12-06` | Point | **`#1 / 8`** | **RMSE `15.15`** (`R² 0.86`) | `16.84` (`tbd`, `-10.0%`) | `37.19` |
-| **Day-Ahead Prices \| Hungary** *(Triple Crown)* | `2026-12-06` | Quantile (5q) | **`#1 / 7`** | **WIS `9.10`** (`Cov95 100%`) | `11.41` (`tbd`, `-20.2%`) | `19.24` |
-| **Day-Ahead Prices \| Hungary** *(Triple Crown)* | `2026-12-06` | Ensemble (100) | **`#1 / 6`** | **CRPS `10.78`** / WIS `9.79` | `15.34` (`Bolgac_Gulen_DK`, `-29.7%`) | `35.42` |
-| **Day-Ahead Prices \| Slovenia** *(Triple Crown)* | `2026-12-06` | Point | **`#1 / 7`** | **RMSE `18.41`** (`R² 0.77`) | `18.84` (`Zeno30`, `-2.3%`) | `32.18` |
-| **Day-Ahead Prices \| Slovenia** *(Triple Crown)* | `2026-12-06` | Quantile (5q) | **`#1 / 6`** | **WIS `9.64`** (`Cov95 100%`) | `11.36` (`Bolgac_Gulen_DK`, `-15.1%`) | `17.81` |
-| **Day-Ahead Prices \| Slovenia** *(Triple Crown)* | `2026-12-06` | Ensemble (100) | **`#1 / 6`** | **CRPS `11.27`** / WIS `10.35` | `13.46` (`Bolgac_Gulen_DK`, `-16.3%`) | `34.80` |
-| **Day-Ahead Prices \| Spain** *(Triple Crown)* | `2026-12-06` | Point | **`#1 / 4`** | **RMSE `12.86`** (`R² 0.73`) | `14.38` (`Bolgac_Gulen_DK`, `-10.6%`) | `16.76` |
-| **Day-Ahead Prices \| Spain** *(Triple Crown)* | `2026-12-06` | Quantile (5q) | **`#1 / 3`** | **WIS `6.81`** (`Cov95 93.8%`) | `7.66` (`Bolgac_Gulen_DK`, `-11.1%`) | `9.16` |
-| **Day-Ahead Prices \| Spain** *(Triple Crown)* | `2026-12-06` | Ensemble (100) | **`#1 / 3`** | **CRPS `8.04`** / WIS `7.34` | `9.04` (`Bolgac_Gulen_DK`, `-11.1%`) | `23.96` |
-| **Wind Onshore \| Netherlands** *(Triple Crown)* | `2026-12-05` | Point | **`#1 / 4`** | **RMSE `23.10`** | `43.58` (`Bolgac_Gulen_DK`, `-47.0%`) | `188.81` |
-| **Wind Onshore \| Netherlands** *(Triple Crown)* | `2026-12-05` | Quantile (5q) | **`#1 / 4`** | **WIS `11.02`** (`Cov95 100%`) | `21.17` (`Bolgac_Gulen_DK`, `-47.9%`) | `321.32` |
-| **Wind Onshore \| Netherlands** *(Triple Crown)* | `2026-12-05` | Ensemble (100) | **`#1 / 4`** | **CRPS `12.61`** / WIS `11.92` | `27.65` (`Bolgac_Gulen_DK`, `-54.4%`) | `236.85` |
-| **Day-Ahead Prices \| Switzerland** | `2026-12-06` | Quantile (5q) | **`#1 / 6`** | **WIS `6.23`** (`Cov95 100%`) | `6.35` (`TelescopeEnergy`, `-1.9%`) | `12.74` |
-| **Day-Ahead Prices \| Switzerland** | `2026-12-06` | Ensemble (100) | **`#1 / 5`** | **CRPS `7.44`** / WIS `6.62` | `9.29` (`Bolgac_Gulen_DK`, `-19.9%`) | `27.29` |
-| **Day-Ahead Prices \| Norway (NO2)** | `2026-12-06` | Quantile (5q) | **`#1 / 7`** | **WIS `7.51`** (`Cov95 100%`) | `8.50` (`Bolgac_Gulen_DK`, `-11.6%`) | `11.10` |
-| **Day-Ahead Prices \| Norway (NO2)** | `2026-12-06` | Ensemble (100) | **`#1 / 6`** | **CRPS `8.49`** / WIS `7.81` | `9.54` (`Bolgac_Gulen_DK`, `-11.0%`) | `58.36` |
-| **Day-Ahead Prices \| France** | `2026-12-06` | Ensemble (100) | **`#1 / 6`** | **CRPS `9.98`** / WIS `8.99` | `13.73` (`Bolgac_Gulen_DK`, `-27.3%`) | `47.49` |
-| **Day-Ahead Prices \| Netherlands** | `2026-12-06` | Ensemble (100) | **`#1 / 6`** | **CRPS `10.26`** / WIS `9.27` | `11.71` (`Bolgac_Gulen_DK`, `-12.4%`) | `45.47` |
-| **Day-Ahead Prices \| Denmark East (DK2)** | `2026-12-06` | Ensemble (100) | **`#1 / 7`** | **CRPS `11.57`** / WIS `10.50` | `13.05` (`Bolgac_Gulen_DK`, `-11.3%`) | `43.35` |
-| **Day-Ahead Prices \| Czech Republic** | `2026-12-06` | Ensemble (100) | **`#1 / 7`** | **CRPS `10.97`** / WIS `10.03` | `11.92` (`Bolgac_Gulen_DK`, `-8.0%`) | `37.41` |
-| **Day-Ahead Prices \| Denmark West (DK1)** | `2026-12-06` | Ensemble (100) | **`#1 / 7`** | **CRPS `12.12`** / WIS `11.12` | `12.85` (`Bolgac_Gulen_DK`, `-5.7%`) | `41.95` |
-| **Solar Generation \| Austria** | `2026-12-04` | Point | **`#1 / 6`** | **RMSE `31.69`** (`R² 0.99`) | `44.28` (`Bolgac_Gulen_DK`, `-28.4%`) | `279.73` |
-| **Solar Generation \| Austria** | `2026-12-04` | Quantile (5q) | **`#1 / 6`** | **WIS `11.79`** (`Cov95 92.7%`) | `12.57` (`Bolgac_Gulen_DK`, `-6.2%`) | `18.87` |
-| **Solar Generation \| Czech Republic** | `2026-12-05` | Quantile (5q) | **`#1 / 4`** | **WIS `8.92`** (`Cov95 92.7%`) | `9.49` (`NaiveBenchmark`, `-6.0%`) | `9.49` |
-| **Solar Generation \| Czech Republic** | `2026-12-05` | Ensemble (100) | **`#1 / 4`** | **CRPS `10.21`** / WIS `9.45` | `17.45` (`Bolgac_Gulen_DK`, `-41.5%`) | `136.65` |
-| **Solar Generation \| Spain** | `2026-12-05` | Quantile (5q) | **`#1 / 3`** | **WIS `206.44`** (`Cov95 100%`) | `212.77` (`Bolgac_Gulen_DK`, `-3.0%`) | `241.47` |
-| **Solar Generation \| Spain** | `2026-12-05` | Ensemble (100) | **`#1 / 3`** | **CRPS `248.46`** / WIS `221.86` | `262.02` (`Bolgac_Gulen_DK`, `-5.2%`) | `2011.14` |
+| Market / Track | Targets (`nt`) | Point (`RMSE` ↓, vs `#2`) | Quantile 5q (`WIS` ↓, vs `#2`) | Ensemble 100 (`CRPS` ↓, vs `#2`) | `Naive` (`RMSE / WIS / CRPS`) |
+| :--- | :---: | :--- | :--- | :--- | :--- |
+| **Day-Ahead Prices \| Great Britain** | 2 | **`26.72`** (`#1/4`, `-23.7%` vs `Zeno30`) | **`14.06`** (`#1/4`, `-13.1%` vs `Zeno30`) | **`16.69`** (`#1/4`, `-13.7%` vs `Zeno30`) | `110.98 / 41.07 / 51.73` |
+| **Day-Ahead Prices \| Spain** | 3 | **`13.02`** (`#1/4`, `-4.5%` vs `Bolgac_Gulen_DK`) | **`6.59`** (`#1/3`, `-25.2%` vs `Bolgac_Gulen_DK`) | **`7.89`** (`#1/3`, `-24.4%` vs `Bolgac_Gulen_DK`) | `17.13 / 9.15 / 47.16` |
+| **Solar Generation \| Czech Republic** | 2 | **`19.11`** (`#1/4`, `-61.6%` vs `Naive`) | **`8.21`** (`#1/4`, `-64.2%` vs `Bolgac_Gulen_DK`) | **`9.30`** (`#1/4`, `-66.5%` vs `Bolgac_Gulen_DK`) | `49.82 / 28.64 / 132.33` |
+| **Solar Generation \| Great Britain** | 1 | **`86.39`** (`#1/4`, `-66.9%` vs `Bolgac_Gulen_DK`) | **`26.79`** (`#1/4`, `-66.4%` vs `Bolgac_Gulen_DK`) | **`31.72`** (`#1/4`, `-66.5%` vs `Bolgac_Gulen_DK`) | `436.26 / 113.98 / 328.62` |
+| **Solar Generation \| Hungary** | 2 | **`126.04`** (`#1/4`, `-48.0%` vs `Zeno30`) | **`40.11`** (`#1/4`, `-24.9%` vs `Naive`) | **`50.00`** (`#1/4`, `-42.0%` vs `Zeno30`) | `249.32 / 53.42 / 176.23` |
+| **Solar Generation \| Netherlands** | 2 | **`2.50`** (`#1/4`, `-56.6%` vs `Bolgac_Gulen_DK`) | **`0.67`** (`#1/4`, `-53.1%` vs `Bolgac_Gulen_DK`) | **`0.80`** (`#1/4`, `-54.8%` vs `Bolgac_Gulen_DK`) | `9.47 / 3.24 / 7.35` |
+| **Solar Generation \| Poland** | 2 | **`210.31`** (`#1/4`, `-2.4%` vs `Bolgac_Gulen_DK`) | **`61.20`** (`#1/4`, `-16.9%` vs `Bolgac_Gulen_DK`) | **`77.65`** (`#1/4`, `-13.6%` vs `Bolgac_Gulen_DK`) | `973.99 / 317.14 / 330.81` |
+| **Total Load \| Spain** | 1 | **`231.52`** (`#1/4`, `-30.9%` vs `OpenForecast`) | **`116.30`** (`#1/4`, `-36.0%` vs `Bolgac_Gulen_DK`) | **`139.80`** (`#1/4`, `-36.8%` vs `Bolgac_Gulen_DK`) | `1628.86 / 2454.67 / 2570.51` |
+| **Wind Offshore \| Great Britain** | 1 | **`645.47`** (`#1/4`, `-26.7%` vs `Bolgac_Gulen_DK`) | **`324.39`** (`#1/4`, `-33.0%` vs `Bolgac_Gulen_DK`) | **`396.24`** (`#1/4`, `-35.1%` vs `Bolgac_Gulen_DK`) | `3940.12 / 1831.59 / 3095.31` |
+| **Wind Offshore \| Netherlands** | 2 | **`124.29`** (`#1/4`, `-35.4%` vs `Bolgac_Gulen_DK`) | **`78.59`** (`#1/4`, `-25.5%` vs `Bolgac_Gulen_DK`) | **`91.91`** (`#1/4`, `-30.4%` vs `Bolgac_Gulen_DK`) | `1924.41 / 1306.13 / 2030.21` |
+| **Wind Onshore \| Czech Republic** | 2 | **`13.02`** (`#1/4`, `-1.1%` vs `Bolgac_Gulen_DK`) | **`6.69`** (`#1/4`, `-18.5%` vs `Bolgac_Gulen_DK`) | **`8.19`** (`#1/4`, `-17.6%` vs `Bolgac_Gulen_DK`) | `45.12 / 30.24 / 53.64` |
+| **Wind Onshore \| Netherlands** | 2 | **`20.00`** (`#1/4`, `-70.0%` vs `Bolgac_Gulen_DK`) | **`10.45`** (`#1/4`, `-69.5%` vs `Bolgac_Gulen_DK`) | **`12.22`** (`#1/4`, `-71.2%` vs `Bolgac_Gulen_DK`) | `420.42 / 251.71 / 386.47` |
+| **Wind Onshore \| Slovenia** | 1 | **`0.61`** (`#1/4`, `-16.4%` vs `Bolgac_Gulen_DK`) | **`0.30`** (`#1/4`, `-33.3%` vs `Bolgac_Gulen_DK`) | **`0.36`** (`#1/4`, `-34.5%` vs `Bolgac_Gulen_DK`) | `1.71 / 1.04 / 2.54` |
 
-> *Transparency Note*: All numbers above are queried directly from the official Energy-Arena leaderboard API (`rolling_window_targets = 1`, `impute_missing_with_naive = false`) on `2026-12-05 23:45 UTC`. Because this is an unimputed single-day (`Last day`) rolling snapshot, individual daily rankings naturally carry single-day variance; multi-day (`7d` / `30d`) prospective rankings across all `183` European tracks are actively accumulating and will be updated once multi-day windows stabilize.
+#### Additional `10` Probabilistic (`Quantile + Ensemble`) `#1` Finishes (`7-day` Rolling)
+
+- **Day-Ahead Prices**: **Norway (NO2)** (`WIS 17.39` `#1/7` `-31.7%`, `CRPS 18.72` `#1/6` `-49.3%`), **Sweden (SE4)** (`WIS 29.26` `#1/7` `-29.5%`, `CRPS 34.05` `#1/6` `-29.5%`), **Switzerland** (`WIS 14.46` `#1/6` `-3.9%`, `CRPS 17.39` `#1/5` `-42.4%`).
+- **Wind Onshore**: **Belgium** (`WIS 43.44` `#1/4` `-21.0%`, `CRPS 52.99` `#1/4` `-23.5%`), **Great Britain** (`WIS 232.09` `#1/4` `-6.9%`, `CRPS 279.06` `#1/4` `-9.3%`).
+
+> *Transparency Note*: All numbers above are queried directly from the official public Energy-Arena leaderboard API (`rolling_window_targets = 7`, `impute_missing_with_naive = false`) on `2026-12-07 17:25 UTC` (account `ZipengWu`). The remaining `24 / 183` open challenges are platform-side stale feeds without recent settlements (e.g., Denmark solar/load/offshore halted in November). On the stricter single-day snapshot (`rolling_window_targets = 1`, `159` listed) at the same timestamp, `Zip-5M-v0.1` records `33 × #1 (20.8%)`, `125 / 159 Top-3 (78.6%)`, `121 / 159 > Naive (76.1%)`, and `7` Triple Crowns (including Sweden SE4 Day-Ahead Prices). Both strong and weak tracks are reported above; in particular, Germany-Luxembourg Day-Ahead Prices (`#37/40 P`, `#29/33 Q`, `#10/14 E`) and Germany-Luxembourg Solar (`#10/10 P`, `#9/9 Q`) remain the primary open engineering gaps under active zero-shot iteration.
 
 #### Archived Early Rank `#1` Leaderboard Screenshots (`2–4 Dec 2026`)
 
