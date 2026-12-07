@@ -2,6 +2,8 @@
 
 **Zip-5M-v0.1** is a compact **5.2M-parameter** zero-shot probabilistic time series foundation model trained with **100% pure-synthetic pretraining (0 real-world time series, zero data leakage by construction)** at the **University of Birmingham**.
 
+**Project Homepage:** [zipengwu.me/ziptime](https://zipengwu.me/ziptime/) · **Author:** [Zipeng Wu](https://zipengwu.me/) ([University of Birmingham](https://research.birmingham.ac.uk/en/persons/zipeng-wu)) · **Repository:** [github.com/ZipengWu365/ZipTime](https://github.com/ZipengWu365/ZipTime)
+
 > **Release Status (`v0.1`)**: Currently served via a hosted preview inference API for zero-leakage benchmark verification (`closed-api` during preview; free academic/benchmark evaluation API keys available on request at `zxw365@student.bham.ac.uk`). **Open weights (`CC-BY-NC-4.0`) will be released once the preprint is online.**
 
 ## Multi-Benchmark Summary (`Zip-5M-v0.1`, 5.2M Parameters, 0 Real Training Data)
@@ -105,5 +107,5 @@ Early unimputed single-day (`Last day`) leaderboard captures from the initial co
 | ![Energy-Arena Austria Solar Generation Quantile Forecast Rank 1](assets/energy_arena/at_solar_quantile_rank1.png) | ![Energy-Arena Austria Solar Generation Ensemble Forecast Rank 1](assets/energy_arena/at_solar_ensemble_rank1.png) |
 
 ## Affiliation & License
-- **Affiliation**: Zipeng Wu, University of Birmingham, UK (`zxw365@student.bham.ac.uk`)
+- **Affiliation**: Zipeng Wu, University of Birmingham, UK (`zxw365@student.bham.ac.uk`) · [Homepage](https://zipengwu.me/) · [ZipTime Project Page](https://zipengwu.me/ziptime/)
 - **Access & License**: Hosted non-commercial research preview API during benchmark verification; open-weights release (`CC-BY-NC-4.0`) planned upon preprint publication.
