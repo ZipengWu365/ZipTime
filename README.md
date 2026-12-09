@@ -45,20 +45,33 @@ Normalized geometric mean against `SeasonalNaive` (lower is better; baseline fig
 
 [![TS-Arena Zip-5M-v0.1](https://img.shields.io/badge/TS--Arena%20Live-Zip--5M--v0.1%20(%236797)-2563eb?style=flat-square)](https://ts-arena.live/models/6797)
 [![TS-Arena Zip-5M-v0.1-Online](https://img.shields.io/badge/TS--Arena%20Live-Zip--5M--v0.1--Online%20(%236798)-059669?style=flat-square)](https://ts-arena.live/models/6798)
-[![Status](https://img.shields.io/badge/Status-Provisional%20(1%20of%204%20weeks)-d97706?style=flat-square)](https://ts-arena.live/)
+[![Status](https://img.shields.io/badge/Status-Provisional%20(Ongoing%2C%2016%2F16%20Tracks)-d97706?style=flat-square)](https://ts-arena.live/)
 
-Both models run live daily across all **16 active TS-Arena tracks** using the same frozen **5.2M** pure-synthetic zero-shot weights (`#6797` pure historical context only; `#6798` Open Track adding strictly causal free public weather & grid forecasts, zero real-data training).
+Both models run live daily across all **16 active TS-Arena tracks** using frozen **5.2M** pure-synthetic zero-shot weights (`#6797` pure historical context only; `#6798` Open Track adding strictly causal free public weather & grid forecasts, zero real-data training).
 
-**Verified Early Single-Challenge Highlights** *(provisional · 1 of 4 weeks, directly observed on `ts-arena.live` as of `2026-12-07 13:15 UTC`, positions include provisional models)*:
+**Verified Live Single-Challenge Highlights** *(provisional, directly observed on `ts-arena.live` as of `2026-12-09 22:55 UTC`, positions include provisional models)*:
 
-| Challenge (`Rankings by Challenge`, `Recent`) | `Zip-5M-v0.1-Online` (`#6798`) Point / Prob | `Zip-5M-v0.1` (`#6797`) Point / Prob | Visible Provisional Standing (`as of 2026-12-07`) |
+| Challenge (`Rankings by Challenge`, `Recent`) | `Zip-5M-v0.1-Online` (`#6798`) Point / Prob | `Zip-5M-v0.1` (`#6797`) Point / Prob | Visible Provisional Standing (`as of 2026-12-09`) |
 | :--- | :---: | :---: | :--- |
-| **SMARD Day-Ahead Market Price (24h, 15m)** | **66.5** `[41.3, 83.6]` / **88.7** `[64.6, 101.2]` | 29.8 / 49.6 | `#6798`: **Open `#2` Point & Open `#2` Prob** (All `#5`; behind only `obel` `69.4 / 92.1` in Open) |
-| **Gridstatus Load (24h, 15m)** | **102.5** `[81.6, 123.4]` / **128.0** `[110.2, 145.7]` | 80.7 / 104.5 | `#6798`: **All & Open Prob `#3`**, **All & Open Point `#4`** |
-| **SMARD Net Load (72h, 1h)** | **157.1** `[123.9, 190.2]` / **170.6** `[140.8, 200.5]` | **157.1** / **170.6** | `#6797` & `#6798`: **All Point `#3–4`** (**Open Point `#2–3`**), **All Prob `#4–5`** (**Open Prob `#3–4`**) |
-| **SMARD Net Load (24h, 15m)** | **117.9** `[93.0, 142.7]` / **139.1** `[116.5, 161.6]` | 84.6 / 108.3 | `#6798`: **Open Prob `#6`** |
+| 🏆 **[FINGRID (72h, 1h)](https://ts-arena.live/challenges/14)** | **44.6** `[27.7, 61.5]` / **66.7** `[57.8, 75.6]` | 7.7 / 30.2 | `#6798`: **`#1` All & Open (Probabilistic & Point)** — ahead of `obel` (`41.6 / 62.6`), `chronos-3-small/base/large`, `Eldric Nexus F3`, `tirex` |
+| 🥈 **[SMARD Generation (24h, 15m)](https://ts-arena.live/challenges/3)** | **102.6** `[82.3, 146.0]` / **127.9** `[108.1, 170.3]` | 36.8 / 58.5 | `#6798`: **`#2` All & Open (Probabilistic & Point)** |
+| 🥈 **[SMARD Net Load (72h, 1h)](https://ts-arena.live/challenges/5)** | **165.6** `[132.4, 198.7]` / **184.6** `[154.7, 214.5]` | **160.4** / **179.6** | `#6798`: **`#2` Open / `#3` All (Prob & Point)**; both `#6798` & pure-context `#6797` ahead of `obel` (`155.9 / 178.2`) |
+| 🥈 **[Gridstatus Load (72h, 1h)](https://ts-arena.live/challenges/11)** | **76.3** / **96.9** `[81.5, 123.2]` | 62.7 / 85.3 | `#6798`: **`#2` Open / `#3` All Prob** |
+| 🥉 **[Gridstatus Load (24h, 15m)](https://ts-arena.live/challenges/8)** | **123.6** / **142.8** | 68.9 / 92.4 | `#6798`: **`#3` All & Open (Prob & Point)** |
 
-> *Transparency & Settlement Note (`2026-12-07 13:15 UTC`)*: Evaluation is **ongoing (`provisional · 1 of 4 weeks`)**. Neither model appears in the homepage `Overall Ranking` table yet (`9 / 16` challenge definitions have early settled rounds so far; `43` participated challenges / `43,200` forecasts). Model-page provisional aggregates currently stand at Point `61.0` / Prob `76.7` (`#6798`, `15m/1d` combo `65.2 / 81.5`) and Point `51.9` / Prob `66.5` (`#6797`), with early weak spots on `FINGRID 24h` (`14.9 / 35.5`), early pre-update `SMARD DA Price 72h` (`26.1 / 37.3`), and `Gridstatus Price 24h` (`35.0 / 45.2`). Full overall-ranking tables and head-to-head comparisons will be published once all 16 tracks settle and cross the homepage `Overall Ranking` threshold (`~11–12 Dec 2026`), and finalized after the 4-week formal ranking period completes.
+#### 📸 Live Rank `#1` TS-Arena Leaderboard Screenshots (`2026-12-09 UTC`, Provisional)
+
+> Captured directly from `https://ts-arena.live` (`Rankings by Challenge` → `FINGRID Challenge: 72h horizon, 1h frequency`, `Recent`) showing **`Zip-5M-v0.1-Online` (`#6798`, 5.2M pure-synthetic zero-shot)** at **`#1` across all 4 views** (`All Tracks` & `Open Track`, `Probabilistic` & `Point`).
+
+| Probabilistic · All Tracks (`#1`: `66.7` vs `obel 62.6`, `chronos-3-small 46.9`) | Point · All Tracks (`#1`: `44.6` vs `obel 41.6`, `chronos-3-base 25.8`) |
+| :---: | :---: |
+| ![TS-Arena FINGRID 72h Probabilistic All Tracks Rank 1](assets/ts_arena/fingrid_72h_probabilistic_all_rank1.png) | ![TS-Arena FINGRID 72h Point All Tracks Rank 1](assets/ts_arena/fingrid_72h_point_all_rank1.png) |
+
+| Probabilistic · Open Track (`#1`: `66.7` vs `obel 62.6`, `Eldric Nexus F3 45.7`) | Point · Open Track (`#1`: `44.6` vs `obel 41.6`, `Eldric Nexus F3 24.3`) |
+| :---: | :---: |
+| ![TS-Arena FINGRID 72h Probabilistic Open Track Rank 1](assets/ts_arena/fingrid_72h_probabilistic_open_rank1.png) | ![TS-Arena FINGRID 72h Point Open Track Rank 1](assets/ts_arena/fingrid_72h_point_open_rank1.png) |
+
+> *Transparency & Settlement Note (`2026-12-09 22:55 UTC`)*: Evaluation is **ongoing (`provisional`, `7%` 30-day participation)** across all **16 / 16** challenge definitions. Neither model appears in the homepage `Overall Ranking` table yet. Model-page provisional aggregates currently stand at **Point `68.5` `[56.5, 78.1]` / Prob `86.7` `[69.7, 97.4]`** for `#6798` (`15m/1d` combo `#2` at `74.0 / 93.0`) and **Point `53.4` / Prob `71.1`** for `#6797`, with weaker areas on `Gridstatus Hub Zone Price` (`24h: 35.4 / 49.6`, `72h: 26.5 / 41.8`) and `FINGRID 24h` (`33.6 / 55.6`). Full overall-ranking tables will be updated once participation crosses the homepage `Overall Ranking` threshold and finalized after the 4-week formal ranking window.
 
 ### ⚡ Live Energy-Arena Full-Platform Multi-Day Snapshot (`2026-12-07 17:25 UTC`, `7-day` Rolling, Unimputed)
 
