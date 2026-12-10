@@ -3,7 +3,7 @@
 [![Project Page](https://img.shields.io/badge/Project-zipengwu.me%2Fziptime-0f172a?style=flat-square&logo=googlechrome&logoColor=white)](https://zipengwu.me/ziptime/)
 [![Parameters](https://img.shields.io/badge/Parameters-5.2M-2563eb?style=flat-square)](https://github.com/ZipengWu365/ZipTime)
 [![Training Data](https://img.shields.io/badge/Pretraining-100%25%20Pure--Synthetic%20%280%20Real%20Data%29-059669?style=flat-square)](https://github.com/ZipengWu365/ZipTime)
-[![Chronos-II](https://img.shields.io/badge/Chronos--II-MASE%200.7650%20%28%231%29-d97706?style=flat-square)](https://github.com/ZipengWu365/ZipTime)
+[![Chronos-II](https://img.shields.io/badge/Chronos--II-MASE%200.7511%20%28%231%29-d97706?style=flat-square)](https://github.com/ZipengWu365/ZipTime)
 [![Energy-Arena](https://img.shields.io/badge/Energy--Arena%207d-49x%20%231%20%7C%2013%20Triple%20Crowns-7c3aed?style=flat-square)](https://energy-arena.org)
 
 **Zip-5M-v0.1** is a compact **5.2M-parameter** zero-shot probabilistic time series foundation model trained with **100% pure-synthetic pretraining (0 real-world time series, zero data leakage by construction)** at the **University of Birmingham**.
@@ -16,12 +16,16 @@
 
 | Benchmark | Coverage | Metric | Result |
 | :--- | :---: | :--- | :--- |
-| **Chronos Benchmark II** | 27 / 27 zero-shot datasets | MASE / WQL (norm vs SN) | 🏆 **0.7650 (#1)** / 🥈 **0.5996 (#2, #1 pure-synthetic)** |
-| **CREF (NeurIPS 2026)** | 45 / 45 tasks (3,953 items) | SQL Skill / MASE Skill | **+46.03%** / **+24.80%** (`#12 / 27`, beats all LLM/agentic baselines) |
-| **TS-Arena (2026-03 Archive)** | 28 rounds (372 series) | SQL Win Rate | **64.26%** (`#13 / 33`, 🏆 `#1` pure-synthetic) |
+| **Chronos Benchmark II** | 27 / 27 zero-shot datasets | MASE / WQL (norm vs SN) | 🏆 **0.7511 (#1)** / 🏆 **0.5772 (#1)** in the comparison below |
+| **CREF (NeurIPS 2026)** | 45 / 45 tasks | SQL Skill / MASE Skill | **+48.99%** / **+28.84%** (`#10 / 27`, beats all LLM/agentic baselines) |
+| **TS-Arena (2026-03 Archive)** | 28 rounds (372 series) | SQL / MASE Win Rate | **69.22%** / **60.42%** (`#12 / 33`, 🏆 `#1` pure-synthetic) |
 | **fev-bench** ([official, merged `autogluon/fev#234`](https://github.com/autogluon/fev/pull/234)) | 100 / 100 tasks | SQL Skill / MASE Skill | **+44.87%** / **+32.97%** (outperforms TabPFN-TS-3 at +43.15% SQL skill, and 35M TiRex) |
-| **GIFT-Eval (Zero-Shot, No-Leakage)** | 97 / 97 configs | CRPS / MASE (norm vs SN) | **0.5199** / **0.7482** (outperforms TempoPFN, TabPFN-TS, Sundial-128M, YingLong-300M, TimesFM-2.0-500M) |
-| **EPF (5 European Day-Ahead Markets)** | 5 markets × 728 days | rMAE / rCRPS vs SN(168) | **0.480** / **0.389** (zero-shot known-future covariates) |
+| **GIFT-Eval (Zero-Shot, No-Leakage)** | 97 / 97 configs | CRPS / MASE (norm vs SN) | **0.5045** / **0.7299** (outperforms TempoPFN, TabPFN-TS, Sundial-128M, YingLong-300M, TimesFM-2.0-500M) |
+| **EPF (5 European Day-Ahead Markets)** | 5 markets × 728 days | rMAE / rCRPS vs SN(168) | **0.477** / **0.382** (zero-shot known-future covariates) |
+| **TIME-98** | 98 configs | CRPS / MASE (norm vs SN) | **0.577** / **0.675** (an earlier checkpoint is under review as [TIME-Output #69](https://huggingface.co/datasets/Real-TSF/TIME-Output/discussions/69): 0.603 / 0.703) |
+| **BOOM** | 500 series | CRPS / MASE (norm vs SN) | **0.4889** / **0.5688** |
+
+> **Result status:** fev-bench is an official result (merged into `autogluon/fev`). All other rows use the latest ZipTime checkpoint (December 2026), evaluated with each benchmark's published tasks and our own scoring runs. They are not official leaderboard entries and may differ slightly from the official scoring scripts.
 
 ## 🏆 Chronos Benchmark II Head-to-Head (27 / 27 Zero-Shot Datasets)
 
@@ -29,9 +33,9 @@ Normalized geometric mean against `SeasonalNaive` (lower is better; baseline fig
 
 | Model | Params / Training | `MASE` ↓ | `WQL (CRPS)` ↓ |
 | :--- | :--- | :---: | :---: |
-| 🥇 **`Zip-5M-v0.1` (Ours)** | **5.2M (100% pure-synthetic)** | **0.7650** | **0.5996** |
+| 🥇 **`Zip-5M-v0.1` (Ours, latest checkpoint)** | **5.2M (100% pure-synthetic)** | **0.7511** | **0.5772** |
 | `TabPFN-TS` (Prior Labs) | pure-synthetic | 0.7667 | 0.6234 |
-| `TiRex` (NXAI) | 35M (real + synthetic) | 0.7766 | **0.5916** |
+| `TiRex` (NXAI) | 35M (real + synthetic) | 0.7766 | 0.5916 |
 | `Moirai-1.1-Large` (Salesforce) | 311M (real) | 0.7825 | 0.6193 |
 | `TimesFM-2.0` (Google) | 500M (real) | 0.7890 | 0.7010 |
 | `Chronos-Bolt-Base` (Amazon) | 205M (real) | 0.7915 | 0.6241 |
