@@ -19,7 +19,7 @@
 | **Chronos Benchmark II** | 27 / 27 zero-shot datasets | MASE / WQL (norm vs SN) | 🏆 **0.7650 (#1)** / 🥈 **0.5996 (#2, #1 pure-synthetic)** |
 | **CREF (NeurIPS 2026)** | 45 / 45 tasks (3,953 items) | SQL Skill / MASE Skill | **+46.03%** / **+24.80%** (`#12 / 27`, beats all LLM/agentic baselines) |
 | **TS-Arena (2026-03 Archive)** | 28 rounds (372 series) | SQL Win Rate | **64.26%** (`#13 / 33`, 🏆 `#1` pure-synthetic) |
-| **fev-bench** | 100 / 100 tasks | SQL Skill / MASE Skill | **+42.72%** / **+31.06%** (outperforms 35M TiRex) |
+| **fev-bench** ([official, merged `autogluon/fev#234`](https://github.com/autogluon/fev/pull/234)) | 100 / 100 tasks | SQL Skill / MASE Skill | **+44.87%** / **+32.97%** (outperforms TabPFN-TS-3 at +43.15% SQL skill, and 35M TiRex) |
 | **GIFT-Eval (Zero-Shot, No-Leakage)** | 97 / 97 configs | CRPS / MASE (norm vs SN) | **0.5199** / **0.7482** (outperforms TempoPFN, TabPFN-TS, Sundial-128M, YingLong-300M, TimesFM-2.0-500M) |
 | **EPF (5 European Day-Ahead Markets)** | 5 markets × 728 days | rMAE / rCRPS vs SN(168) | **0.480** / **0.389** (zero-shot known-future covariates) |
 
