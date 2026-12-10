@@ -17,13 +17,14 @@
 | Benchmark | Coverage | Metric | Result |
 | :--- | :---: | :--- | :--- |
 | **Chronos Benchmark II** | 27 / 27 zero-shot datasets | MASE / WQL (norm vs SN) | 🏆 **0.7511 (#1)** / 🏆 **0.5772 (#1)** in the comparison below |
-| **CREF (NeurIPS 2026)** | 45 / 45 tasks | SQL Skill / MASE Skill | **+48.99%** / **+28.84%** (`#10 / 27`, beats all LLM/agentic baselines) |
+| **CREF (NeurIPS 2026)** | 45 / 45 tasks | SQL Skill / MASE Skill | **+48.99%** / **+28.84%** (`#10 / 27`, above all LLM/agentic baselines on SQL skill) |
 | **TS-Arena (2026-03 Archive)** | 28 rounds (372 series) | SQL / MASE Win Rate | **69.22%** / **60.42%** (`#12 / 33`, 🏆 `#1` pure-synthetic) |
 | **fev-bench** ([official, merged `autogluon/fev#234`](https://github.com/autogluon/fev/pull/234)) | 100 / 100 tasks | SQL Skill / MASE Skill | **+44.87%** / **+32.97%** (outperforms TabPFN-TS-3 at +43.15% SQL skill, and 35M TiRex) |
 | **GIFT-Eval (Zero-Shot, No-Leakage)** | 97 / 97 configs | CRPS / MASE (norm vs SN) | **0.5045** / **0.7299** (outperforms TempoPFN, TabPFN-TS, Sundial-128M, YingLong-300M, TimesFM-2.0-500M) |
 | **EPF (5 European Day-Ahead Markets)** | 5 markets × 728 days | rMAE / rCRPS vs SN(168) | **0.477** / **0.382** (zero-shot known-future covariates) |
 | **TIME-98** | 98 configs | CRPS / MASE (norm vs SN) | **0.577** / **0.675** (an earlier checkpoint is under review as [TIME-Output #69](https://huggingface.co/datasets/Real-TSF/TIME-Output/discussions/69): 0.603 / 0.703) |
 | **BOOM** | 500 series | CRPS / MASE (norm vs SN) | **0.4889** / **0.5688** |
+| **vs NVIDIA Kumo-Forecast** (v1.2 350M, v1.0 341M) | 198 tasks (TIME-98 + FEV-100) | Probabilistic / MASE Win Rate | **198 / 198 (100%)** / **97.0%–98.5%** (head-to-head using NVIDIA's released weights on identical tasks; run with the v0.1 release checkpoint; Kumo-Forecast is a point forecaster, so the MASE win rate is the like-for-like comparison) |
 
 > **Result status:** fev-bench is an official result (merged into `autogluon/fev`). All other rows use the latest ZipTime checkpoint (December 2026), evaluated with each benchmark's published tasks and our own scoring runs. They are not official leaderboard entries and may differ slightly from the official scoring scripts.
 
