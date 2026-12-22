@@ -8,6 +8,8 @@
 
 **Zip-5M-v0.1** is a compact **5.2M-parameter** zero-shot probabilistic time series foundation model trained with **100% pure-synthetic pretraining (0 real-world time series, zero data leakage by construction)** at the **University of Birmingham**.
 
+Thanks to [<img src="assets/cloudrift.svg" width="26" align="middle" alt=""> **CloudRift**](https://cloudrift.ai/) for supporting this work with **US$1,000 in GPU credits**.
+
 🌐 **Project Homepage:** [zipengwu.me/ziptime](https://zipengwu.me/ziptime/) · 👤 **Author:** [Zipeng Wu](https://zipengwu.me/) ([University of Birmingham](https://research.birmingham.ac.uk/en/persons/zipeng-wu)) · 💻 **Repository:** [github.com/ZipengWu365/ZipTime](https://github.com/ZipengWu365/ZipTime)
 
 > **Release Status (`v0.1`)**: The inference API is currently private. For benchmark replication or research collaboration, including training larger time-series foundation models, contact [Zipeng Wu](mailto:zxw365@student.bham.ac.uk). **Open weights (`CC-BY-NC-4.0`) will be released once the preprint is online.**
