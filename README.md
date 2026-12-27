@@ -4,7 +4,7 @@
 [![Parameters](https://img.shields.io/badge/Parameters-5.2M-2563eb?style=flat-square)](https://github.com/ZipengWu365/ZipTime)
 [![Training Data](https://img.shields.io/badge/Pretraining-100%25%20Pure--Synthetic%20%280%20Real%20Data%29-059669?style=flat-square)](https://github.com/ZipengWu365/ZipTime)
 [![Chronos-II](https://img.shields.io/badge/Chronos--II-MASE%200.7511%20%28%231%29-d97706?style=flat-square)](https://github.com/ZipengWu365/ZipTime)
-[![Energy-Arena](https://img.shields.io/badge/Energy--Arena%207d-49x%20%231%20%7C%2013%20Triple%20Crowns-7c3aed?style=flat-square)](https://energy-arena.org)
+[![Energy-Arena](https://img.shields.io/badge/Energy--Arena%207%20Dec%202026%20%287d%29-49x%20%231%20%7C%2013%20Triple%20Crowns-7c3aed?style=flat-square)](https://energy-arena.org)
 
 **Zip-5M-v0.1** is a compact **5.2M-parameter** zero-shot probabilistic time series foundation model trained with **100% pure-synthetic pretraining (0 real-world time series, zero data leakage by construction)** at the **University of Birmingham**.
 
@@ -12,7 +12,21 @@ Thanks to [<img src="assets/cloudrift.svg" width="26" align="middle" alt=""> **C
 
 🌐 **Project Homepage:** [zipengwu.me/ziptime](https://zipengwu.me/ziptime/) · 👤 **Author:** [Zipeng Wu](https://zipengwu.me/) ([University of Birmingham](https://research.birmingham.ac.uk/en/persons/zipeng-wu)) · 💻 **Repository:** [github.com/ZipengWu365/ZipTime](https://github.com/ZipengWu365/ZipTime)
 
-> **Release Status (`v0.1`)**: The inference API is currently private. For benchmark replication or research collaboration, including training larger time-series foundation models, contact [Zipeng Wu](mailto:zxw365@student.bham.ac.uk). **Open weights (`CC-BY-NC-4.0`) will be released once the preprint is online.**
+> **Release Status (`v0.1`)**: Try the [public hosted inference API](https://zipengwu.me/ziptime/access/). For benchmark replication or research collaboration, including training larger time-series foundation models, contact [Zipeng Wu](mailto:zxw365@student.bham.ac.uk). **Open weights (`CC-BY-NC-4.0`) will be released once the preprint is online.**
+
+## December 2026 forecasting results
+
+[Zip-5M-v0.1-Online](https://ts-arena.live/models/6798) led TS-Arena’s FINGRID 72-hour challenge on both point and probabilistic Arena Scores for **10 consecutive daily snapshots** from 17 to 26 December. These provisional positions compare all scored models across both tracks. TS-Arena had not yet assigned the model an official rank.
+
+| Challenge | Snapshot | Rounds | Point score | Probabilistic score |
+| :--- | :--- | ---: | :--- | :--- |
+| FINGRID 72h | 26 Dec | 19 | [53.9](https://ts-arena.live/api/v1/models/arena-scores?definition_id=14&calculation_date=2026-12-26&metric=point&limit=1000) (1st of 83) | [77.1](https://ts-arena.live/api/v1/models/arena-scores?definition_id=14&calculation_date=2026-12-26&metric=probabilistic&limit=1000) (1st of 69) |
+| SMARD Generation 24h | 21 Dec | 15 | [108.9](https://ts-arena.live/api/v1/models/arena-scores?definition_id=3&calculation_date=2026-12-21&metric=point&limit=1000) (1st of 83) | [131.5](https://ts-arena.live/api/v1/models/arena-scores?definition_id=3&calculation_date=2026-12-21&metric=probabilistic&limit=1000) (1st of 67) |
+| SMARD Day-Ahead Market Price 72h | 10 Dec | 5 | [60.9](https://ts-arena.live/api/v1/models/arena-scores?definition_id=4&calculation_date=2026-12-10&metric=point&limit=1000) (1st of 76) | [72.9](https://ts-arena.live/api/v1/models/arena-scores?definition_id=4&calculation_date=2026-12-10&metric=probabilistic&limit=1000) (5th of 61) |
+
+On [Energy-Arena](https://energy-arena.org/leaderboard), **ZipengWu placed first** in all three Germany–Luxembourg solar generation formats for 19–25 December. The results cover [point](https://api.energy-arena.org/api/v1/leaderboard?challenge_id=4&area=DE_LU&rolling_window_targets=7&information_cutoff_offset_minutes_before_deadline=0&impute_missing_with_naive=true) (RMSE 464.52, 14 entrants), [quantile](https://api.energy-arena.org/api/v1/leaderboard?challenge_id=10&area=DE_LU&rolling_window_targets=7&information_cutoff_offset_minutes_before_deadline=0&impute_missing_with_naive=true) (WIS 131.63, 12 entrants), and [ensemble](https://api.energy-arena.org/api/v1/leaderboard?challenge_id=16&area=DE_LU&rolling_window_targets=7&information_cutoff_offset_minutes_before_deadline=0&impute_missing_with_naive=true) (CRPS 162.68, 9 entrants). ZipengWu submitted valid forecasts on all seven days. The rolling leaderboard fills missing forecasts with NaiveBenchmark. Entrant counts exclude benchmarks. The linked leaderboards update as new forecasts settle.
+
+[More results and earlier snapshots](https://zipengwu.me/ziptime/live/) · [Energy-Arena platform paper](https://ieeexplore.ieee.org/document/11589800)
 
 ## 📊 Multi-Benchmark Summary (`Zip-5M-v0.1`, 5.2M Parameters, 0 Real Training Data)
 
