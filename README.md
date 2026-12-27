@@ -4,7 +4,7 @@
 [![Parameters](https://img.shields.io/badge/Parameters-5.2M-2563eb?style=flat-square)](https://github.com/ZipengWu365/ZipTime)
 [![Training Data](https://img.shields.io/badge/Pretraining-100%25%20Pure--Synthetic%20%280%20Real%20Data%29-059669?style=flat-square)](https://github.com/ZipengWu365/ZipTime)
 [![Chronos-II](https://img.shields.io/badge/Chronos--II-MASE%200.7511%20%28%231%29-d97706?style=flat-square)](https://github.com/ZipengWu365/ZipTime)
-[![Energy-Arena](https://img.shields.io/badge/Energy--Arena%207%20Dec%202026%20%287d%29-49x%20%231%20%7C%2013%20Triple%20Crowns-7c3aed?style=flat-square)](https://energy-arena.org)
+[![Energy-Arena DE-LU solar, 3/3 first places, 19–25 Dec 2026](https://img.shields.io/badge/Energy--Arena%20DE--LU%20solar-3%2F3%20first%20places%20%2819%E2%80%9325%20Dec%202026%29-7c3aed?style=flat-square)](#energy-arena-seven-day-leaderboards)
 
 **Zip-5M-v0.1** is a compact **5.2M-parameter** zero-shot probabilistic time series foundation model trained with **100% pure-synthetic pretraining (0 real-world time series, zero data leakage by construction)** at the **University of Birmingham**.
 
@@ -16,6 +16,18 @@ Thanks to [<img src="assets/cloudrift.svg" width="26" align="middle" alt=""> **C
 
 ## December 2026 forecasting results
 
+### TS-Arena completed rounds
+
+[Zip-5M-v0.1-Online](https://ts-arena.live/models/6798) placed **first** and [Zip-5M-v0.1](https://ts-arena.live/models/6797) **second** in each of these 72-hour rounds ending on 27 December 2026 UTC. All series were final. Each round ranks models from both tracks by their mean per-series MASE rank. The table shows these averages, with lower values indicating better performance.
+
+| Round | Series | Models | Online · 1st | Standard · 2nd |
+| :--- | ---: | ---: | ---: | ---: |
+| [SMARD Day-Ahead Market Price · 13991](https://ts-arena.live/challenges/4/13991) | 15 | 75 | 9.20 | 9.27 |
+| [Gridstatus Generation · 14012](https://ts-arena.live/challenges/12/14012) | 14 | 76 | 25.00 | 25.21 |
+| [Gridstatus Hub Zone Market Price · 14009](https://ts-arena.live/challenges/10/14009) | 18 | 76 | 6.17 | 6.50 |
+
+### TS-Arena provisional Arena Score snapshots
+
 [Zip-5M-v0.1-Online](https://ts-arena.live/models/6798) led TS-Arena’s FINGRID 72-hour challenge on both point and probabilistic Arena Scores for **10 consecutive daily snapshots** from 17 to 26 December. These provisional positions compare all scored models across both tracks. TS-Arena had not yet assigned the model an official rank.
 
 | Challenge | Snapshot | Rounds | Point score | Probabilistic score |
@@ -24,7 +36,11 @@ Thanks to [<img src="assets/cloudrift.svg" width="26" align="middle" alt=""> **C
 | SMARD Generation 24h | 21 Dec | 15 | [108.9](https://ts-arena.live/api/v1/models/arena-scores?definition_id=3&calculation_date=2026-12-21&metric=point&limit=1000) (1st of 83) | [131.5](https://ts-arena.live/api/v1/models/arena-scores?definition_id=3&calculation_date=2026-12-21&metric=probabilistic&limit=1000) (1st of 67) |
 | SMARD Day-Ahead Market Price 72h | 10 Dec | 5 | [60.9](https://ts-arena.live/api/v1/models/arena-scores?definition_id=4&calculation_date=2026-12-10&metric=point&limit=1000) (1st of 76) | [72.9](https://ts-arena.live/api/v1/models/arena-scores?definition_id=4&calculation_date=2026-12-10&metric=probabilistic&limit=1000) (5th of 61) |
 
+### Energy-Arena seven-day leaderboards
+
 On [Energy-Arena](https://energy-arena.org/leaderboard), **ZipengWu placed first** in all three Germany–Luxembourg solar generation formats for 19–25 December. The results cover [point](https://api.energy-arena.org/api/v1/leaderboard?challenge_id=4&area=DE_LU&rolling_window_targets=7&information_cutoff_offset_minutes_before_deadline=0&impute_missing_with_naive=true) (RMSE 464.52, 14 entrants), [quantile](https://api.energy-arena.org/api/v1/leaderboard?challenge_id=10&area=DE_LU&rolling_window_targets=7&information_cutoff_offset_minutes_before_deadline=0&impute_missing_with_naive=true) (WIS 131.63, 12 entrants), and [ensemble](https://api.energy-arena.org/api/v1/leaderboard?challenge_id=16&area=DE_LU&rolling_window_targets=7&information_cutoff_offset_minutes_before_deadline=0&impute_missing_with_naive=true) (CRPS 162.68, 9 entrants). ZipengWu submitted valid forecasts on all seven days. The rolling leaderboard fills missing forecasts with NaiveBenchmark. Entrant counts exclude benchmarks. The linked leaderboards update as new forecasts settle.
+
+On the 22–28 December day-ahead price leaderboards, **ZipengWu** also ranked first for point forecasts in [Italy North](https://api.energy-arena.org/api/v1/leaderboard?challenge_id=61&area=IT-North&rolling_window_targets=7&information_cutoff_offset_minutes_before_deadline=0&impute_missing_with_naive=true) (RMSE 17.19, 12 entrants) and [Spain](https://api.energy-arena.org/api/v1/leaderboard?challenge_id=330&area=ES&rolling_window_targets=7&information_cutoff_offset_minutes_before_deadline=0&impute_missing_with_naive=true) (RMSE 22.49, 9 entrants). With imputation disabled, ZipengWu remained first in Italy North and [ranked second in Spain](https://api.energy-arena.org/api/v1/leaderboard?challenge_id=330&area=ES&rolling_window_targets=7&information_cutoff_offset_minutes_before_deadline=0&impute_missing_with_naive=false). The account submitted all seven forecasts on both boards.
 
 [More results and earlier snapshots](https://zipengwu.me/ziptime/live/) · [Energy-Arena platform paper](https://ieeexplore.ieee.org/document/11589800)
 
