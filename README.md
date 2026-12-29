@@ -2,7 +2,7 @@
 
 [![Project Page](https://img.shields.io/badge/Project-zipengwu.me%2Fziptime-0f172a?style=flat-square&logo=googlechrome&logoColor=white)](https://zipengwu.me/ziptime/)
 [![Parameters](https://img.shields.io/badge/Parameters-5.2M-2563eb?style=flat-square)](https://github.com/ZipengWu365/ZipTime)
-[![Inference Speed](https://img.shields.io/badge/Inference-66ms%20CPU%20%7C%201.20ms%20GPU%20%28274.6k%20QPS%29-0284c7?style=flat-square)](#inference-latency-and-throughput)
+[![Inference Speed](https://img.shields.io/badge/GPU%20Inference-1.20ms%20%28PRO%206000%20%7C%20274.6k%20QPS%29-0284c7?style=flat-square)](#inference-latency-and-throughput)
 [![Training Data](https://img.shields.io/badge/Pretraining-100%25%20Pure--Synthetic%20%280%20Real%20Data%29-059669?style=flat-square)](https://github.com/ZipengWu365/ZipTime)
 [![Chronos-II](https://img.shields.io/badge/Chronos--II-MASE%200.7511%20%28%231%29-d97706?style=flat-square)](https://github.com/ZipengWu365/ZipTime)
 [![TS-Arena Official 29 Dec 2026](https://img.shields.io/badge/TS--Arena%20Official%20%2829%20Dec%29-%232%20%26%20%233%20Overall%20%7C%20Pareto%20Front-0f766e?style=flat-square)](#ts-arena-official-overall-ranking-and-pareto-front)
@@ -78,8 +78,8 @@ On [Energy-Arena](https://energy-arena.org/leaderboard) as of **29 December 2026
 
 ## ⚡ Inference Latency and Throughput
 
-- **CPU preview (`Zip-5M-v0.1`, 12 Dec 2026)**: **65.98 ms** median (**67.06 ms** p95) on a **2-thread x86-64 CPU** (50 consecutive warm runs, `512` hourly inputs → `64` forecast steps, excluding network/HTTP; first call `1.75 s`).
-- **Next-generation 5.2M GPU inference engine (25 Dec 2026)**: custom fused CUDA/PTX kernels (10 fused ops) + full CUDA Graph execution (`0` graph evictions, `0` fallbacks) benchmarked on univariate `L = 512, C = 1` series. Strict FP32 numerical parity passed all 20 verification scenarios (single-pass & prequential, contexts up to `8,192`, ragged batches, missingness, and covariates; `max_abs_diff ≤ 1.53e-5` on standard-scale suites, relative error `≤ 2.35e-7` across all 20 suites including `10⁶` high-offset stress tests, `0` quantile crossings, `0.0` causal leakage).
+- **Next-generation 5.2M GPU inference engine (25 Dec 2026)**: custom fused CUDA/PTX kernels (10 fused ops) + full CUDA Graph execution (`0` graph evictions, `0` fallbacks) benchmarked on univariate `L = 512, C = 1` series — reaching **1.20 ms** (`B = 1` FP8, `37.3×` vs eager) and up to **100.5k–274.6k QPS** on RTX PRO 6000 Blackwell, or **1.96 ms** (`B = 1` BF16, `42.1×` vs eager) and **62.5k QPS** on A100. Strict FP32 numerical parity passed all 20 verification scenarios (single-pass & prequential, contexts up to `8,192`, ragged batches, missingness, and covariates; `max_abs_diff ≤ 1.53e-5` on standard-scale suites, relative error `≤ 2.35e-7` across all 20 suites including `10⁶` high-offset stress tests, `0` quantile crossings, `0.0` causal leakage).
+- **CPU preview (`Zip-5M-v0.1`, 12 Dec 2026)**: 65.98 ms median (67.06 ms p95) on a 2-thread x86-64 CPU (50 consecutive warm runs, `512` hourly inputs → `64` forecast steps, excluding network/HTTP; first call `1.75 s`).
 
 | Hardware & Precision (`L = 512, C = 1`) | `B = 1` | `B = 64` | Peak Batched Throughput | `B = 1` vs Native Eager |
 | :--- | :--- | :--- | :--- | :---: |
