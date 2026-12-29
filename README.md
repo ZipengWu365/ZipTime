@@ -2,6 +2,7 @@
 
 [![Project Page](https://img.shields.io/badge/Project-zipengwu.me%2Fziptime-0f172a?style=flat-square&logo=googlechrome&logoColor=white)](https://zipengwu.me/ziptime/)
 [![Parameters](https://img.shields.io/badge/Parameters-5.2M-2563eb?style=flat-square)](https://github.com/ZipengWu365/ZipTime)
+[![Inference Speed](https://img.shields.io/badge/Inference-66ms%20CPU%20%7C%201.20ms%20GPU%20%28274.6k%20QPS%29-0284c7?style=flat-square)](#inference-latency-and-throughput)
 [![Training Data](https://img.shields.io/badge/Pretraining-100%25%20Pure--Synthetic%20%280%20Real%20Data%29-059669?style=flat-square)](https://github.com/ZipengWu365/ZipTime)
 [![Chronos-II](https://img.shields.io/badge/Chronos--II-MASE%200.7511%20%28%231%29-d97706?style=flat-square)](https://github.com/ZipengWu365/ZipTime)
 [![TS-Arena Official 29 Dec 2026](https://img.shields.io/badge/TS--Arena%20Official%20%2829%20Dec%29-%232%20%26%20%233%20Overall%20%7C%20Pareto%20Front-0f766e?style=flat-square)](#ts-arena-official-overall-ranking-and-pareto-front)
@@ -74,6 +75,24 @@ On [Energy-Arena](https://energy-arena.org/leaderboard) as of **29 December 2026
 - **30-day rolling stability (`29 Dec 2026`, `165` settled tracks, `23/30` participation since launch)**: beats `NaiveBenchmark` on **155 / 165 tracks (`93.9%`)** with imputation (`101 / 165` Top-3, `142 / 165` Top-Half, `8 × #1`, Hungary Solar Triple Crown) and **156 / 165 tracks (`94.5%`)** without imputation — including **51 / 51 (`100%`) of Day-Ahead Price tracks** and **15 / 15 (`100%`) of Offshore Wind tracks** (`7 × #1`, Great Britain & Slovenia Wind Onshore Triple Crowns; mean quantile `Cov50 = 50.3%`, `Cov95 = 90.3%`).
 
 [More results and earlier snapshots](https://zipengwu.me/ziptime/live/) · [Energy-Arena platform paper](https://ieeexplore.ieee.org/document/11589800)
+
+## ⚡ Inference Latency and Throughput
+
+- **CPU preview (`Zip-5M-v0.1`, 12 Dec 2026)**: **65.98 ms** median (**67.06 ms** p95) on a **2-thread x86-64 CPU** (50 consecutive warm runs, `512` hourly inputs → `64` forecast steps, excluding network/HTTP; first call `1.75 s`).
+- **Next-generation 5.2M GPU inference engine (25 Dec 2026)**: custom fused CUDA/PTX kernels (10 fused ops) + full CUDA Graph execution (`0` graph evictions, `0` fallbacks) benchmarked on univariate `L = 512, C = 1` series. Strict FP32 numerical parity passed all 20 verification scenarios (single-pass & prequential, contexts up to `8,192`, ragged batches, missingness, and covariates; `max_abs_diff ≤ 1.53e-5` on standard-scale suites, relative error `≤ 2.35e-7` across all 20 suites including `10⁶` high-offset stress tests, `0` quantile crossings, `0.0` causal leakage).
+
+| Hardware & Precision (`L = 512, C = 1`) | `B = 1` | `B = 64` | Peak Batched Throughput | `B = 1` vs Native Eager |
+| :--- | :--- | :--- | :--- | :---: |
+| **1× RTX PRO 6000 Blackwell · FP8 (hardware TC)** | **1.20 ms** (`831 QPS`) | **1.58 ms** (`40.5k QPS`) | `B = 256`: **2.55 ms** (**100.5k QPS**) | **37.3×** |
+| **1× RTX PRO 6000 Blackwell · BF16** | **1.35 ms** (`741 QPS`) | **1.56 ms** (`40.9k QPS`) | `B = 256`: **2.56 ms** (**100.0k QPS**) | 33.3× |
+| **1× RTX PRO 6000 Blackwell · FP32 (strict parity)** | **2.14 ms** (`467 QPS`) | **3.96 ms** (`16.2k QPS`) | `B = 256`: **7.98 ms** (`32.1k QPS`) | 21.0× |
+| **2× RTX PRO 6000 Blackwell · FP8 (multi-GPU)** | — | `B = 256`: **1.74 ms** (`147.1k QPS`) | `B = 1024`: **3.73 ms** (**274.6k QPS**) | — |
+| *1× RTX PRO 6000 Blackwell · Native eager FP32* | *44.90 ms (`22 QPS`)* | *39.62 ms (`1.6k QPS`)* | *`B = 256`: 38.56 ms (`6.6k QPS`)* | *1.0×* |
+| **1× NVIDIA A100-SXM4-80GB · BF16** | **1.96 ms** (`509 QPS`) | **2.55 ms** (`25.1k QPS`) | `B = 512`: **8.20 ms** (**62.5k QPS**) | **42.1×** |
+| **1× NVIDIA A100-SXM4-80GB · FP32 (strict parity)** | **2.88 ms** (`347 QPS`) | **5.97 ms** (`10.7k QPS`) | `B = 512`: **29.20 ms** (`17.5k QPS`) | 28.7× |
+| *1× NVIDIA A100-SXM4-80GB · Native eager FP32* | *82.60 ms (`12 QPS`)* | *84.40 ms (`0.8k QPS`)* | *`B = 512`: 84.49 ms (`6.1k QPS`)* | *1.0×* |
+
+*Note: GPU benchmarks measure device execution (excluding HTTP/network overhead) for the next-generation 5.2M architecture and GPU inference engine, distinct from the earlier hosted `Zip-5M-v0.1` CPU preview weights. Full latency methodology and local HTTP covariate benchmarks are documented at [zipengwu.me/ziptime/report/#latency](https://zipengwu.me/ziptime/report/#latency).*
 
 ## 📊 Multi-Benchmark Summary (`Zip-5M-v0.1`, 5.2M Parameters, 0 Real Training Data)
 
