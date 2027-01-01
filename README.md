@@ -1,14 +1,14 @@
 # ⚡ ZipTime (`Zip-5M-v0.1`)
 
 [![Project Page](https://img.shields.io/badge/Project-zipengwu.me%2Fziptime-0f172a?style=flat-square&logo=googlechrome&logoColor=white)](https://zipengwu.me/ziptime/)
-[![Parameters](https://img.shields.io/badge/Parameters-5.2M-2563eb?style=flat-square)](https://github.com/ZipengWu365/ZipTime)
+[![Parameters](https://img.shields.io/badge/Parameters-5M-2563eb?style=flat-square)](https://github.com/ZipengWu365/ZipTime)
 [![Inference Speed](https://img.shields.io/badge/GPU%20Inference-1.20ms%20%28PRO%206000%20%7C%20274.6k%20QPS%29-0284c7?style=flat-square)](#inference-latency-and-throughput)
 [![Training Data](https://img.shields.io/badge/Pretraining-100%25%20Pure--Synthetic%20%280%20Real%20Data%29-059669?style=flat-square)](https://github.com/ZipengWu365/ZipTime)
 [![Chronos-II](https://img.shields.io/badge/Chronos--II-MASE%200.7511%20%28%231%29-d97706?style=flat-square)](https://github.com/ZipengWu365/ZipTime)
-[![TS-Arena Official 29 Dec 2026](https://img.shields.io/badge/TS--Arena%20Official%20%2829%20Dec%29-%232%20%26%20%233%20Overall%20%7C%20Pareto%20Front-0f766e?style=flat-square)](#ts-arena-official-overall-ranking-and-pareto-front)
+[![TS-Arena 1 Jan 2027](https://img.shields.io/badge/TS--Arena%20%281%20Jan%202027%29-%231%2030d%20MASE%2FSQL%20%7C%20Pareto%20%26%20%232%20Overall-0f766e?style=flat-square)](#ts-arena-official-overall-ranking-and-pareto-front)
 [![Energy-Arena 29 Dec 2026](https://img.shields.io/badge/Energy--Arena%20%2829%20Dec%2C%207d%29-32x%20%231%20%7C%208%20Triple%20Crowns-7c3aed?style=flat-square)](#energy-arena-seven-day-and-30-day-leaderboards)
 
-**Zip-5M-v0.1** is a compact **5.2M-parameter** zero-shot probabilistic time series foundation model trained with **100% pure-synthetic pretraining (0 real-world time series, zero data leakage by construction)** at the **University of Birmingham**.
+**Zip-5M-v0.1** is the **#1 pure-synthetic 5M zero-shot probabilistic time series foundation model** (**0 real-world training series**, zero data leakage by construction), developed at the **University of Birmingham**. On live **TS-Arena (1 Jan 2027)** it holds **#1 & #2 on 30-day MASE (0.543 / 0.616) and SQL (0.439 / 0.500)** across all eligible models, **Official #1 sub-50M**, the official **Model Size vs. Arena Score Pareto front**, and **Official #2 & #3 overall**; on official **fev-bench** (`autogluon/fev#234`) it is the **#1 labeled synthetic-only model** (`48.67%` win rate / `+44.86%` SQL skill).
 
 Thanks to [<img src="assets/cloudrift.svg" width="26" align="middle" alt=""> **CloudRift**](https://cloudrift.ai/) for supporting this work with **US$1,000 in GPU credits**.
 
@@ -19,6 +19,35 @@ Thanks to [<img src="assets/cloudrift.svg" width="26" align="middle" alt=""> **C
 ## December 2026 live prospective forecasting results
 
 *Last verified directly from the public TS-Arena and Energy-Arena APIs and live TS-Arena leaderboard on **29 December 2026 (16:40 UTC)**. Both arenas run live prospective evaluations where forecasts are submitted before future grid and market observations exist, eliminating historical data leakage.*
+
+### TS-Arena 30-day rolling leaderboards (`1 Jan 2027` — **#1 & #2** MASE and SQL)
+
+Across all **65 MASE-eligible** and **56 SQL-eligible** models on live prospective [TS-Arena](https://ts-arena.live/) (`calculation_date=2027-01-01`, including provisional *chronos-3* week 4/4), **Zip-5M-v0.1-Online** and pure-context **Zip-5M-v0.1** hold **#1 & #2 on both 30-day MASE (`0.543 / 0.616`) and 30-day SQL (`0.439 / 0.500`)**:
+
+| # | Model | Params | Track / Status | 30d MASE ↓ | 30d SQL ↓ | Official Overall (Prob / Point) | 30d Part. |
+| ---: | :--- | ---: | :--- | ---: | ---: | :--- | ---: |
+| 1 | **Zip-5M-v0.1-Online** | 5M | Open · **Official** | **0.543** | 0.439 | #2 (96.5) / #2 (77.3) | 82.7% |
+| 2 | **Zip-5M-v0.1** | 5M | Open · **Official** | **0.616** | 0.500 | #3 (84.6) / #3 (66.1) | 83.4% |
+| 3 | chronos-3-base | 473M | Ref · *prov wk 4/4* | 0.638 | 0.526 | *prov* (79.6 / 62.4) | 80.7% |
+| 4 | chronos-3-large | 1.5B | Ref · *prov wk 4/4* | 0.639 | 0.528 | *prov* (79.6 / 62.5) | 80.2% |
+| 5 | YHat Labs/ChakraTS | — | Open · **Official** | 0.640 | 0.517 | #5 (82.4) / #5 (63.2) | 98.2% |
+| 6 | simons-297m | 297M | Ref · Official | 0.642 | 0.522 | #8 (79.9) / #8 (61.2) | 91.2% |
+| 7 | chronos-3-small | 156M | Ref · *prov wk 4/4* | 0.642 | 0.529 | *prov* (79.1 / 61.7) | 81.0% |
+| 8 | ci-proto | 167M | Ref · Official | 0.652 | 0.522 | #4 (82.9) / #6 (62.9) | 99.6% |
+| 9 | chronos-3-mini | 46M | Ref · *prov wk 4/4* | 0.656 | 0.543 | *prov* (77.0 / 60.1) | 81.4% |
+| 10 | chronos-2 | 120M | Ref · Official | 0.660 | 0.531 | #7 (80.1) / #13 (60.1) | 100.0% |
+| 11 | toto-2.0-2.5b | 2.5B | Ref · Official | 0.660 | 0.538 | #12 (79.1) / #11 (60.4) | 99.6% |
+| 12 | timestral-209m | 209M | Ref · Official | 0.662 | 0.539 | #9 (79.6) / #9 (61.1) | 99.6% |
+| 13 | chronos-3-tiny | 25M | Ref · *prov wk 4/4* | 0.664 | 0.549 | *prov* (76.1 / 59.0) | 81.4% |
+| 14 | toto-2.0-313m | 313M | Ref · Official | 0.665 | 0.541 | #16 (78.3) / #15 (59.7) | 99.8% |
+| 15 | timestral-123m | 123M | Ref · Official | 0.666 | 0.540 | #10 (79.6) / #10 (60.9) | 99.6% |
+| 16 | chakrats-os-10m | 11M | Ref · Official | 0.666 | 0.539 | #13 (78.4) / #18 (59.4) | 97.3% |
+| 17 | t0-gamma | 256M | Ref · Official | 0.667 | 0.540 | #11 (79.2) / #12 (60.2) | 99.6% |
+| 18 | tirex-2 | 38M | Ref · Official | 0.671 | 0.546 | #22 (76.9) / #22 (58.3) | 100.0% |
+| 19 | timestral-28m | 28M | Ref · Official | 0.672 | 0.546 | #15 (78.3) / #16 (59.7) | 99.6% |
+| 20 | timesfm-3.0 | 330M | Ref · Official | 0.673 | 0.545 | #17 (78.2) / #19 (59.1) | 100.0% |
+
+*Honesty note: Official `#1` overall `obel` (`53M`) and `SCCH/PCFM-FT` are uncomputed (`—`) in 30-day metrics at `64.4%` participation; Zip-5M runs `82.7%–83.4%` 30-day participation vs `97%–100%` for reference-track models. Official overall standings on `1 Jan 2027` (`provisional=false`, 55 Prob models, 397–399 rounds / 4,906–4,926 tasks): `Zip-5M-v0.1-Online` sits on the **official Size vs. Score Pareto front** at **Official #2** (`96.5` Prob / `77.3` Point); `Zip-5M-v0.1` holds **Official #3** (`84.6` Prob / `66.1` Point) — **Official #1 & #2 sub-50M**. The 29 Dec 2026 baseline table and screenshots are preserved below.*
 
 ### TS-Arena official overall ranking and Pareto front
 
